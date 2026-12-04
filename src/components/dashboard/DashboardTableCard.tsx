@@ -1,0 +1,1 @@
+export { DashboardTableCard } from "./ui";
