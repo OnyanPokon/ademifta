@@ -37,7 +37,9 @@ export function CartPage() {
       setGuestLoading(true);
       try {
         const rows = await Promise.all(raw.map(async (item) => {
-          const response = await fetch(`/api/products/${item.productId}`);
+          const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "/api"}/products/${item.productId}`, {
+            headers: { "ngrok-skip-browser-warning": "1" },
+          });
           if (!response.ok) return null;
           const json = await response.json();
           const product = json.product;
